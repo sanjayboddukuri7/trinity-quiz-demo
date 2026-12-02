@@ -1,5 +1,5 @@
 /**
- * Trinity Quiz (Prototype) keeps everything in the visitor's browser (localStorage).
+ * Quiz (Prototype) keeps everything in the visitor's browser (localStorage).
  * There is no server, database or login: this is a prototype for Trinity Tech clients.
  */
 

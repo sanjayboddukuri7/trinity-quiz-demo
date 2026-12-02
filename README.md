@@ -1,4 +1,4 @@
-# Trinity Quiz (Prototype)
+# Quiz (Prototype)
 
 A prototype quiz platform by [Trinity Tech](https://trinity-tech.vercel.app), built to show clients what a practice-quiz website can do.
 

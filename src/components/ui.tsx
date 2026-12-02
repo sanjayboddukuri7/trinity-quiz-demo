@@ -37,7 +37,7 @@ export function DemoFooter() {
     <footer className="max-w-6xl mx-auto px-4 sm:px-8 pb-10">
       <div className="border-t border-line pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] text-ink-muted">
         <p>
-          <span className="font-semibold text-ink">Trinity Quiz (Prototype)</span> is a prototype by{' '}
+          <span className="font-semibold text-ink">Quiz (Prototype)</span> is a prototype by{' '}
           <a href={TRINITY_URL} target="_blank" rel="noreferrer" className="font-semibold text-brand hover:underline">Trinity Tech</a>.
           Questions and results are samples for demonstration only.
         </p>
@@ -203,7 +203,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       <img src="/mark.png" alt="" className="w-9 h-7 object-contain shrink-0 drop-shadow-[0_0_8px_rgba(232,163,61,0.45)]" />
       <div className="leading-none">
         <div className={`font-brand text-[14px] font-bold tracking-[0.12em] uppercase ${light ? 'text-white' : 'text-ink'}`}>
-          Trinity Quiz <span className="text-[#e8a33d] normal-case tracking-normal font-sans text-[12px] font-semibold">(Prototype)</span>
+          Quiz <span className="text-[#e8a33d] normal-case tracking-normal font-sans text-[12px] font-semibold">(Prototype)</span>
         </div>
         <div className={`text-[11px] mt-1 ${light ? 'text-white/50' : 'text-ink-muted'}`}>by Trinity Tech</div>
       </div>
