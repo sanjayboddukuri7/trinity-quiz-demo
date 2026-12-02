@@ -13,6 +13,15 @@ function greeting(d: Date) {
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 }
 
+const TOPIC_BG: Record<string, string> = {
+  geography: 'linear-gradient(135deg, #0E7490, #155E75)',
+  history: 'linear-gradient(135deg, #9A3412, #7C2D12)',
+  science: 'linear-gradient(135deg, #15803D, #166534)',
+  'space-tech': 'linear-gradient(135deg, #3730A3, #1E1B4B)',
+  sports: 'linear-gradient(135deg, #B45309, #92400E)',
+  culture: 'linear-gradient(135deg, #BE185D, #831843)',
+};
+
 export function Home({ data, onEditName }: { data: StudentData; onEditName: () => void }) {
   const [today] = useState(() => new Date());
   const { profile, attempts, isLocked, visibleTopics } = data;
@@ -107,21 +116,24 @@ export function Home({ data, onEditName }: { data: StudentData; onEditName: () =
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: i * 0.03 }}
                   onClick={() => navigate(`topic/${t.id}`)}
-                  className="card p-5 text-left hover:shadow-lift hover:-translate-y-0.5 transition-[box-shadow,transform] group"
+                  className="card overflow-hidden text-left hover:shadow-lift hover:-translate-y-1 transition-[box-shadow,transform] duration-300 group"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="w-9 h-9 rounded-lg bg-paper text-ink-soft flex items-center justify-center group-hover:bg-brand-soft group-hover:text-brand transition-colors">
-                      <TopicIcon icon={t.icon} />
+                  <div className="relative h-24 overflow-hidden" style={{ background: TOPIC_BG[t.id] || TOPIC_BG.geography }}>
+                    <span className="absolute -right-4 -bottom-6 text-white/25 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500 [&_svg]:w-28 [&_svg]:h-28"><TopicIcon icon={t.icon} /></span>
+                    <span className="absolute left-5 top-5 w-10 h-10 rounded-xl bg-white/20 backdrop-blur text-white flex items-center justify-center"><TopicIcon icon={t.icon} /></span>
+                    <span className="absolute right-4 top-4">
+                      {open.length === 0
+                        ? <span className="chip bg-white/90 text-ink-muted"><Lock className="w-3 h-3" /> Locked</span>
+                        : scores.length > 0 && <ScoreBadge pct={average(scores)} />}
                     </span>
-                    {open.length === 0
-                      ? <span className="chip bg-paper text-ink-muted"><Lock className="w-3 h-3" /> Locked</span>
-                      : scores.length > 0 && <ScoreBadge pct={average(scores)} />}
                   </div>
-                  <div className="mt-4 font-semibold">{t.title}</div>
+                  <div className="p-5 pt-4">
+                  <div className="font-semibold">{t.title}</div>
                   <p className="mt-1 text-[13px] text-ink-muted leading-relaxed line-clamp-3">{t.description}</p>
                   <div className="mt-4 flex items-center gap-3">
                     <ProgressBar value={(done / sets.length) * 100} className="flex-1" tone={done === sets.length ? 'good' : 'brand'} />
                     <span className="text-xs text-ink-muted tabular shrink-0">{done}/{sets.length} sets</span>
+                  </div>
                   </div>
                 </motion.button>
               );
